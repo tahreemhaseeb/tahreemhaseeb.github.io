@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FocusFlow — Plan Less. Do More. (Sample Landing Page)</title>
+<meta name="description" content="Sample landing page concept for FocusFlow, a fictional productivity app. Benefits, how it works, pricing and FAQ.">
+<style>
+  /* ===== Basic settings ===== */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --violet:#7c3aed; --blue:#2563eb; --ink:#111827; --muted:#5b6474;
+    --bg:#f8f7ff; --card:#ffffff; --line:#e5e0f5; --green:#059669;
+  }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:"Segoe UI", Arial, Helvetica, sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1060px; margin:0 auto; padding:0 20px; }
+  section{ padding:72px 0; }
+  h2{ font-size:2.1rem; text-align:center; margin-bottom:10px; }
+  .sub{ text-align:center; color:var(--muted); max-width:620px; margin:0 auto 42px; }
+  .btn{ display:inline-block; padding:15px 32px; border-radius:12px; font-weight:800; transition:.2s;
+        border:none; cursor:pointer; font-size:1rem; }
+  .btn-main{ background:linear-gradient(90deg,var(--violet),var(--blue)); color:#fff;
+             box-shadow:0 10px 24px rgba(124,58,237,.35); }
+  .btn-main:hover{ transform:translateY(-2px); }
+  .btn-light{ background:#fff; color:var(--violet); }
+
+  /* ===== Sample notice bar (honest label) ===== */
+  .sample-bar{ background:#111827; color:#c4b5fd; text-align:center; padding:9px 16px; font-size:.85rem; }
+
+  /* ===== Header ===== */
+  header{ background:rgba(248,247,255,.95); position:sticky; top:0; z-index:10; border-bottom:1px solid var(--line); }
+  nav{ display:flex; align-items:center; justify-content:space-between; padding:15px 0; }
+  .logo{ font-weight:900; font-size:1.35rem; }
+  .logo span{ background:linear-gradient(90deg,var(--violet),var(--blue));
+              -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .nav-links{ display:flex; gap:26px; list-style:none; font-size:.95rem; color:var(--muted); }
+  .nav-links a:hover{ color:var(--violet); }
+  .nav-cta{ background:var(--ink); color:#fff; padding:9px 20px; border-radius:10px; font-weight:700; }
+
+  /* ===== Hero with app mockup made in CSS ===== */
+  .hero{ padding:84px 0 90px; background:
+         radial-gradient(700px 380px at 85% -10%, #ddd6fe 0%, transparent 60%),
+         radial-gradient(600px 340px at 0% 110%, #bfdbfe 0%, transparent 55%), var(--bg); }
+  .hero-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:52px; align-items:center; }
+  .badge{ display:inline-block; background:#ede9fe; color:#5b21b6; font-weight:700; font-size:.82rem;
+          padding:6px 14px; border-radius:999px; margin-bottom:18px; }
+  .hero h1{ font-size:3.1rem; line-height:1.12; margin-bottom:18px; }
+  .hero h1 span{ background:linear-gradient(90deg,var(--violet),var(--blue));
+                 -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero p{ color:var(--muted); font-size:1.1rem; max-width:520px; margin-bottom:30px; }
+  .hero-note{ font-size:.88rem; color:var(--muted); margin-top:14px; }
+  .hero-note b{ color:var(--green); }
+
+  /* Phone mockup: pure CSS, no image needed */
+  .phone{ width:290px; margin:0 auto; background:#111827; border-radius:38px; padding:12px;
+          box-shadow:0 30px 60px rgba(17,24,39,.30); transform:rotate(2deg); }
+  .screen{ background:#fff; border-radius:28px; padding:24px 20px; min-height:470px; }
+  .screen h3{ font-size:1.05rem; margin-bottom:4px; }
+  .screen .date{ color:var(--muted); font-size:.82rem; margin-bottom:18px; }
+  .task{ display:flex; align-items:center; gap:11px; background:#f5f3ff; border:1px solid var(--line);
+         border-radius:12px; padding:12px 14px; margin-bottom:11px; font-size:.92rem; }
+  .check{ width:22px; height:22px; border-radius:50%; flex:none; display:flex; align-items:center;
+          justify-content:center; font-size:.75rem; color:#fff; background:var(--green); }
+  .check.todo{ background:#fff; border:2px solid #c4b5fd; color:transparent; }
+  .task.done span{ text-decoration:line-through; color:var(--muted); }
+  .task small{ display:block; color:var(--muted); font-size:.76rem; }
+  .progress{ margin-top:18px; }
+  .progress p{ font-size:.85rem; font-weight:700; margin-bottom:7px; }
+  .bar{ height:10px; background:#ede9fe; border-radius:999px; overflow:hidden; }
+  .bar i{ display:block; height:100%; width:72%; background:linear-gradient(90deg,var(--violet),var(--blue)); }
+
+  /* ===== Benefits ===== */
+  .grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:30px;
+         box-shadow:0 6px 20px rgba(76,29,149,.05); transition:.2s; }
+  .card:hover{ transform:translateY(-4px); }
+  .icon{ width:54px; height:54px; border-radius:15px; font-size:1.5rem; display:flex;
+         align-items:center; justify-content:center; margin-bottom:16px; }
+  .i1{ background:#ede9fe; } .i2{ background:#dbeafe; } .i3{ background:#d1fae5; }
+  .i4{ background:#fef3c7; } .i5{ background:#ffe4e6; } .i6{ background:#e0e7ff; }
+  .card h3{ margin-bottom:8px; }
+  .card p{ color:var(--muted); font-size:.95rem; }
+
+  /* ===== How it works (3 steps) ===== */
+  .steps{ background:#fff; }
+  .step-num{ width:46px; height:46px; border-radius:50%; color:#fff; font-weight:900; font-size:1.15rem;
+             display:flex; align-items:center; justify-content:center; margin:0 auto 16px;
+             background:linear-gradient(135deg,var(--violet),var(--blue)); }
+  .step{ text-align:center; padding:10px 18px; }
+  .step p{ color:var(--muted); font-size:.95rem; }
+
+  /* ===== Pricing ===== */
+  .price-card{ text-align:center; position:relative; }
+  .price-card.popular{ border:2.5px solid var(--violet); transform:scale(1.04); }
+  .popular-label{ position:absolute; top:-15px; left:50%; transform:translateX(-50%);
+                  background:linear-gradient(90deg,var(--violet),var(--blue)); color:#fff;
+                  font-size:.78rem; font-weight:800; padding:6px 16px; border-radius:999px; white-space:nowrap; }
+  .plan{ font-weight:800; letter-spacing:.06em; text-transform:uppercase; font-size:.85rem; color:var(--muted); }
+  .amount{ font-size:2.6rem; font-weight:900; margin:10px 0 2px; }
+  .amount small{ font-size:.95rem; color:var(--muted); font-weight:400; }
+  .features{ list-style:none; text-align:left; margin:22px 0 28px; color:var(--muted); font-size:.95rem; }
+  .features li{ padding:7px 0 7px 28px; position:relative; }
+  .features li::before{ content:"✓"; position:absolute; left:2px; color:var(--green); font-weight:900; }
+  .price-card .btn{ width:100%; }
+  .btn-outline{ border:2px solid var(--violet); color:var(--violet); background:#fff; }
+
+  /* ===== FAQ (opens and closes without JavaScript) ===== */
+  .faq{ max-width:760px; margin:0 auto; }
+  details{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 24px; margin-bottom:14px; }
+  summary{ font-weight:700; cursor:pointer; }
+  details p{ color:var(--muted); margin-top:10px; font-size:.96rem; }
+
+  /* ===== Final call to action ===== */
+  .cta{ background:linear-gradient(135deg,#4c1d95,#1e40af); color:#fff; text-align:center; }
+  .cta h2{ color:#fff; }
+  .cta p{ color:#ddd6fe; max-width:540px; margin:0 auto 32px; }
+  .cta-form{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .cta-form input{ padding:15px 20px; border-radius:12px; border:none; width:300px; max-width:90vw; font-size:1rem; }
+  .cta-msg{ display:none; margin-top:18px; color:#a7f3d0; font-weight:600; }
+
+  footer{ background:#0b1120; color:#94a3b8; text-align:center; padding:28px 0; font-size:.9rem; }
+
+  /* ===== Mobile layout ===== */
+  @media (max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; text-align:center; }
+    .hero p{ margin:0 auto 30px; }
+    .hero h1{ font-size:2.3rem; }
+    .grid{ grid-template-columns:1fr; }
+    .price-card.popular{ transform:none; }
+    .nav-links{ display:none; }
+    section{ padding:52px 0; }
+  }
+</style>
+</head>
+<body><div style="position:sticky;top:0;z-index:999;background:#0b1b33;color:#fff;padding:10px 16px;font-family:Arial,sans-serif;display:flex;gap:16px;flex-wrap:wrap;align-items:center"><strong>Tahreem Haseeb</strong><a style="color:#2dd4bf" href="index.html">Portfolio</a><a style="color:#2dd4bf" href="glow-studio.html">Glow Studio</a><a style="color:#2dd4bf" href="focusflow.html">FocusFlow</a><a style="color:#fff" href="https://www.linkedin.com/in/tahreem-haseeb-74389532a" target="_blank" rel="noopener">LinkedIn</a></div>
+
+<!-- Honest label: this is a practice project, not a real product -->
+<div class="sample-bar">Sample landing page concept — FocusFlow is a fictional product, created as a practice project.</div>
+
+<!-- ===== Header ===== -->
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#">Focus<span>Flow</span></a>
+      <ul class="nav-links">
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a class="nav-cta" href="#pricing">Start Free</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">⭐ Loved by busy students &amp; freelancers</span>
+        <h1>Plan less.<br><span>Do more.</span></h1>
+        <p>FocusFlow turns your messy to-do list into one clear plan for today.
+           No complicated setup, no endless organizing — just open the app,
+           see your next task, and finish it.</p>
+        <a class="btn btn-main" href="#cta">Start Free — No Card Needed</a>
+        <p class="hero-note"><b>✓</b> Free 14-day trial &nbsp; <b>✓</b> Cancel anytime &nbsp; <b>✓</b> Works on phone &amp; laptop</p>
+      </div>
+
+      <!-- App preview made with HTML + CSS only -->
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <h3>Good morning, Ayesha 👋</h3>
+          <p class="date">Today · 5 tasks · You are doing great</p>
+          <div class="task done"><div class="check">✓</div><span>Revise DBMS notes<small>9:00 AM · Study</small></span></div>
+          <div class="task done"><div class="check">✓</div><span>Send client email<small>10:30 AM · Work</small></span></div>
+          <div class="task"><div class="check todo">✓</div><span>Build landing page section<small>12:00 PM · Project</small></span></div>
+          <div class="task"><div class="check todo">✓</div><span>30-minute walk<small>5:30 PM · Health</small></span></div>
+          <div class="task"><div class="check todo">✓</div><span>Plan tomorrow in 2 minutes<small>9:00 PM · Habit</small></span></div>
+          <div class="progress">
+            <p>Today's progress — 72%</p>
+            <div class="bar"><i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Benefits ===== -->
+  <section id="benefits">
+    <div class="wrap">
+      <h2>Why people switch to FocusFlow</h2>
+      <p class="sub">Most planning apps make you work for them. FocusFlow works for you —
+         in less than two minutes a day.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="icon i1">🎯</div>
+          <h3>One clear plan for today</h3>
+          <p>See only today's tasks, in the right order. No long lists, no stress,
+             no "where do I start?"</p>
+        </article>
+        <article class="card">
+          <div class="icon i2">⚡</div>
+          <h3>Plan in 2 minutes</h3>
+          <p>Add tasks in plain words like "call client tomorrow 3pm" and FocusFlow
+             sets the date and reminder for you.</p>
+        </article>
+        <article class="card">
+          <div class="icon i3">🔔</div>
+          <h3>Gentle reminders</h3>
+          <p>Friendly nudges before deadlines — helpful, never annoying.
+             You choose how often.</p>
+        </article>
+        <article class="card">
+          <div class="icon i4">📈</div>
+          <h3>See your progress</h3>
+          <p>A simple daily progress bar and weekly report show how much you
+             finished — motivation you can see.</p>
+        </article>
+        <article class="card">
+          <div class="icon i5">👥</div>
+          <h3>Share with your team</h3>
+          <p>Share a project with classmates or clients and see who is doing
+             what, without long message threads.</p>
+        </article>
+        <article class="card">
+          <div class="icon i6">🔒</div>
+          <h3>Private &amp; safe</h3>
+          <p>Your tasks belong to you. We never sell your data, and you can
+             export or delete everything anytime.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== How it works ===== -->
+  <section id="how" class="steps">
+    <div class="wrap">
+      <h2>Start in three easy steps</h2>
+      <p class="sub">From sign-up to your first finished task in under five minutes.</p>
+      <div class="grid">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Create your free account</h3>
+          <p>Sign up with your email. No credit card, no long forms.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Add today's tasks</h3>
+          <p>Type your tasks in simple words. FocusFlow organizes them for you.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Finish, one by one</h3>
+          <p>Work through your list, tick tasks off, and watch your progress grow.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Pricing ===== -->
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Simple, honest pricing</h2>
+      <p class="sub">Start free. Upgrade only when FocusFlow is saving you real time.
+         (Sample prices for this concept page.)</p>
+      <div class="grid">
+        <article class="card price-card">
+          <p class="plan">Free</p>
+          <p class="amount">$0 <small>/ forever</small></p>
+          <ul class="features">
+            <li>Up to 30 tasks</li>
+            <li>Daily plan view</li>
+            <li>Basic reminders</li>
+            <li>Phone &amp; laptop apps</li>
+          </ul>
+          <a class="btn btn-outline" href="#cta">Start Free</a>
+        </article>
+        <article class="card price-card popular">
+          <span class="popular-label">Most Popular</span>
+          <p class="plan">Pro</p>
+          <p class="amount">$4 <small>/ month</small></p>
+          <ul class="features">
+            <li>Unlimited tasks &amp; projects</li>
+            <li>Smart reminders</li>
+            <li>Weekly progress reports</li>
+            <li>Share with up to 5 people</li>
+            <li>Priority support</li>
+          </ul>
+          <a class="btn btn-main" href="#cta">Try Pro Free for 14 Days</a>
+        </article>
+        <article class="card price-card">
+          <p class="plan">Team</p>
+          <p class="amount">$9 <small>/ person / month</small></p>
+          <ul class="features">
+            <li>Everything in Pro</li>
+            <li>Unlimited team members</li>
+            <li>Shared project boards</li>
+            <li>Admin controls</li>
+          </ul>
+          <a class="btn btn-outline" href="#cta">Contact Sales</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" style="background:#fff;">
+    <div class="wrap">
+      <h2>Questions? We have answers</h2>
+      <p class="sub">Everything you need to know before you start.</p>
+      <div class="faq">
+        <details>
+          <summary>Is FocusFlow really free to start?</summary>
+          <p>Yes. The Free plan is free forever, and Pro starts with a 14-day free
+             trial. We never ask for a credit card to begin.</p>
+        </details>
+        <details>
+          <summary>I am not good with technology. Can I use it?</summary>
+          <p>Absolutely. FocusFlow was designed to be simple: type your task in plain
+             words, and the app does the organizing. Most people learn it in one day.</p>
+        </details>
+        <details>
+          <summary>Does it work on my phone and laptop?</summary>
+          <p>Yes. Your tasks sync automatically between your phone, tablet and laptop,
+             so your plan is always with you.</p>
+        </details>
+        <details>
+          <summary>Can I cancel anytime?</summary>
+          <p>Yes, in two clicks from your settings. You keep the Free plan and all
+             your tasks — nothing is deleted.</p>
+        </details>
+        <details>
+          <summary>Is my data private?</summary>
+          <p>Your data is encrypted and never sold. You can export or delete your
+             account and data at any time.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Final call to action ===== -->
+  <section id="cta" class="cta">
+    <div class="wrap">
+      <h2>Your clearest day starts now</h2>
+      <p>Join thousands of students and freelancers who plan less and do more.
+         Enter your email and we will create your free account.</p>
+      <!-- Front-end only form: it does not send data anywhere -->
+      <form class="cta-form" id="ctaForm">
+        <input type="email" placeholder="Enter your email address" required aria-label="Email address">
+        <button class="btn btn-light" type="submit">Get Started Free</button>
+      </form>
+      <p class="cta-msg" id="ctaMsg">Thank you! This is a sample form, so nothing was sent.
+         In a real landing page, your free account would be created here.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 FocusFlow (fictional sample product) · Landing page concept by Tahreem Haseeb</div>
+</footer>
+
+<script>
+  // Small JavaScript: show a message when the form is submitted.
+  // The form does not send data — it is front-end only.
+  document.getElementById('ctaForm').addEventListener('submit', function (event) {
+    event.preventDefault(); // stop the page from reloading
+    document.getElementById('ctaMsg').style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
